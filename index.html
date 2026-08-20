@@ -1185,7 +1185,15 @@
 
   function loadNickname() {
     if (!nicknameInput) return;
-    const saved = localStorage.getItem('pb_nickname') || '';
+    // 全ゲーム共通キーを優先し、無ければ旧キー(pb_nickname)から引き継ぐ
+    let saved = '';
+    try {
+      saved = localStorage.getItem('purple_games_nickname') || localStorage.getItem('pb_nickname') || '';
+    } catch (e) {
+      saved = '';
+    }
+    const maxLen = nicknameInput.maxLength;
+    if (maxLen > 0) saved = saved.slice(0, maxLen);
     nicknameInput.value = saved;
     currentNickname = saved.trim();
   }
@@ -1286,6 +1294,7 @@
       }
       currentNickname = name;
       try {
+        localStorage.setItem('purple_games_nickname', name);
         localStorage.setItem('pb_nickname', name);
       } catch (e) {
         // ignore
