@@ -74,11 +74,12 @@
       padding: 0;
       text-decoration: none;
     }
+    /* HP へのパプ太郎(2026-09-22 Purple Park の文字ロゴから差し替え。全ゲームで統一) */
     .top-logo-link img {
       display: block;
-      width: clamp(84px, 22vw, 112px);
-      height: auto;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+      width: clamp(44px, 12vw, 52px);
+      height: clamp(44px, 12vw, 52px);
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
     }
     @media (min-width: 768px) {
       .top-logo-link {
@@ -86,7 +87,8 @@
         left: max(12px, calc(env(safe-area-inset-left) + 6px));
       }
       .top-logo-link img {
-        width: clamp(108px, 12vw, 140px);
+        width: 56px;
+        height: 56px;
       }
     }
 
@@ -666,8 +668,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 </head>
 <body class="start-screen">
-  <a class="top-logo-link" href="https://purple-park.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Purple Parkのサイトへ移動">
-    <img src="logo.png" alt="Purple Park ロゴ">
+  <a class="top-logo-link" href="https://purple-park.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Purple Games のホームページへ">
+    <img src="purplegames_icon.webp" width="128" height="128" alt="" draggable="false">
   </a>
   <canvas id="bgStarsCanvas" aria-hidden="true"></canvas>
   <div id="gameContainer">
